@@ -1,56 +1,62 @@
-# sv
+# QueenBur - Chatbot com Inteligência Artificial
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Projeto de chatbot para a hamburgueria QueenBur.
 
-## Creating a project
+## Funcionalidades solicitadas
 
-If you're seeing this, you've probably already done this step. Congrats!
+- Interface funcional para conversar com o chatbot.
+- Integração com Inteligência Artificial.
+- Duas funcionalidades adicionais: consulta sobre cardápio e entrega.
+- Respostas por regras tradicionais para "oi" e "ajuda".
+- Tratamento de erros.
+- Código organizado em frontend e backend.
 
-```sh
-# create a new project
-npx sv create my-app
-```
+## Tecnologias
 
-To recreate this project with the same configuration:
+Frontend: Svelte.
 
-```sh
-# recreate this project
-npx sv@1.1.1 create --template minimal --types jsdoc --install npm ./
-```
+Backend: Node.js, Express, CORS, dotenv e express-rate-limit.
 
-## Adding features
+## Como executar
 
-Add features to your project with `sv add`:
+### Frontend
 
-```sh
-npx sv add
-```
+Na pasta principal do projeto:
 
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+```bash
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+### Backend
 
-To create a production version of your app:
+Em outro terminal:
 
-```sh
-npm run build
+```bash
+cd backend
+npm install
 ```
 
-You can preview the production build with `npm run preview`.
+Copie o arquivo `.env.example` para `.env` e coloque sua chave de API em `OPENAI_API_KEY`.
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Depois execute:
+
+```bash
+npm start
+```
+
+A API será iniciada na porta 3000.
+
+## Testes
+
+1. Envie `oi`: deve responder pela regra tradicional.
+2. Envie `cardápio`: deve responder pela funcionalidade adicional.
+3. Envie uma pergunta aberta, por exemplo `O que é um hambúrguer artesanal?`: deve consultar a IA, desde que a chave esteja configurada.
+
+## Estrutura
+
+- `src/`: interface do chatbot.
+- `backend/server.js`: API e processamento das mensagens.
+- `backend/.env.example`: exemplo de configuração da chave da IA.
+
+Não publique o arquivo `.env` nem compartilhe sua chave de API.
